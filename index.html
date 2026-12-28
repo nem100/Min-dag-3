@@ -1426,17 +1426,28 @@
         wrap.innerHTML = `<div class="ios-card p-6 text-center text-xs text-gray-500">Inga livsmedel matchade.</div>`;
         return;
       }
-      wrap.innerHTML = items.map(f => `
+      const catIcons = {
+        'Ingrediens': '🥚',
+        'Måltid': '🥣',
+        'Rätt': '🍝'
+      };
+      wrap.innerHTML = items.map(f => {
+        const icon = catIcons[f.category] || '🥚';
+        return `
         <div class="ios-card p-3 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="text-sm font-bold text-gray-900 truncate">${escapeHtml(f.name)}</div>
-            <div class="text-xs text-gray-500">${f.kcal} kcal · ${escapeHtml(f.category || 'Ingrediens')}</div>
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-xl shrink-0">${icon}</div>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-gray-900 truncate">${escapeHtml(f.name)}</div>
+              <div class="text-xs text-gray-500">${f.kcal} kcal · ${escapeHtml(f.category || 'Ingrediens')}</div>
+            </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" onclick="quickLogFood('${f.id}')" class="bg-blue-50 text-blue-600 text-xs font-bold px-2.5 py-1.5 rounded-lg btn-press">Logga</button>
             <button type="button" onclick="openFoodEditor('${f.id}')" class="bg-gray-100 text-gray-700 text-xs font-bold px-2.5 py-1.5 rounded-lg btn-press">Ändra</button>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
 
     window.quickLogFood = function(id) {
